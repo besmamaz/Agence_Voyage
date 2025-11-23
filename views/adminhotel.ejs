@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <img src="./images/logo (2).png" alt="logo" style="height: 55px; width: 55px; margin-right: 10px;margin-left: 25px; margin-top: 15px;">
+            <span class="text1" style="margin-top: 25px;"><span class="logo" >T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="/admindashboardhotel">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhome">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhouse">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="/flightlist">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/cruiselist">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminsejour">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="/reservationlist">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminmessages">
+                    <i class='bx bxs-chat'></i>
+                    <span class="text">Messages Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+
+
+
+    <!-- CONTENT -->
+    <section id="content">
+        <!-- NAVBAR -->
+        <!-- NAVBAR -->
+        <nav>
+            <i class='bx bx-menu' style=" font-size: 34px;transition: all 0.2s ease-in-out; "></i>
+            <form action="/search-hotel" method="GET">
+                <div class="form-input">
+                    <input type="search" name="nomhotel" placeholder="Search Hotel by name  . . . . . .">
+                    <button type="submit" class="search-btn"><i class='bx bx-search' ></i></button>
+                </div>
+            </form>
+            <a href="/adminprofile" class="profile">
+                <i class=" bx bxs-user-check" style="font-size: 55px;"></i>
+            </a>
+        </nav>
+    </section>
+    <div class="main hotel">
+        <div class="headerhotelist">
+            <h1 class="titlepage">this is the list off all hotels :</h1>
+            <a href="#"><button class="add" id="addhotel-btn">ADD hotel to the list</button></a>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>Nom Hotel</th>
+                    <th>Ville Hotel</th>
+                    <th>contry Hotel</th>
+                    <th>Number of stars</th>
+                    <th>total price </th>
+                    <th>image </th>
+                    <th colspan="3">
+                        <center>Action</center>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <% hotels.forEach(function(hotel) { %>
+                    <tr>
+                        <td>
+                            <%= hotel.idhotel %>
+                        </td>
+                        <td>
+                            <%= hotel.nomhotel %>
+                        </td>
+                        <td>
+                            <%= hotel.villehotel %>
+                        </td>
+                        <td>
+                            <%= hotel.payshotel %>
+                        </td>
+                        <td>
+                            <%= hotel.nombretoile %>
+                        </td>
+                        <td>
+                            <%= hotel.prixtotal %>
+                        </td>
+
+                        <td>
+                            <img src="./images/uploaded_images/<%=hotel.imagehotel1%>" alt="Hotel Image" style="width:300px;height:120px; ">
+                        </td>
+
+                        <td>
+                            <a href="/detailhotel/<%=hotel.idhotel%>"><button type="submit" class="button">Details</button></a>
+
+
+                        </td>
+                        <td>
+                            <button class="button"><a href="/updatehotel?idhotel=<%= hotel.idhotel %>" style="color:#fff;">Update </a></button>
+
+
+
+
+                        </td>
+
+                        <td>
+                            <form method="POST" action="/delethotel/<%= hotel.idhotel %>?_method=DELETE">
+                                <button type="submit" class="button delete">Delete</button>
+                            </form>
+
+                        </td>
+                    </tr>
+                    <% }); %>
+
+            </tbody>
+
+        </table>
+    </div>
+    <div class="add-hotel-form">
+        <i class="fas fa-times" id="formmmmmm-close"></i>
+        <form action="/addhotel/adminhotel" method="POST" enctype="multipart/form-data">
+            <h1>
+                <center>Add a New Hotel To The List</center>
+            </h1>
+            <label>New hotel name </label>
+            <input type="text" class="formulairehotel" id="namehotel" name="namehotel" placeholder=" name of hotel . . . . ">
+            <label>Ville hotal</label>
+            <input type="text " class="formulairehotel" name="villehotel" placeholder="ville of hotel . . . . ">
+            <label>the Contry of hotel </label>
+            <input type="text" class="formulairehotel" id="payshotel" name="payshotel" placeholder=" contry of hotel . . . . ">
+            <label>Number of stars </label>
+            <input type="number" class="formulairehotel" id="numberstars" name="numberstars" placeholder=" nember of stars . . . . ">
+            <label>email adresse  </label>
+            <input type="email" class="formulairehotel" id="emailhotel" name="emailhotel" placeholder=" email of hotel . . . . ">
+            <label>Position hotel in the maps<br></label>
+            <label for="latitude">Latitude :</label>
+            <input type="number" id="latitude" class="formulairehotel" name="latitude">
+            <label for="longitude">Longitude :</label>
+            <input type="number" id="longitude" class="formulairehotel" name="longitude">
+            <label>prix total</label>
+            <input type="number" class="formulairehotel" placeholder="price" name="price">
+            <label for="image">Select an image1 for hotel:</label>
+            <input type="file" id="image1" class="formulairehotel " name="image1">
+            <label for="image">Select an image2 for hotel:</label>
+            <input type="file" id="image2" class="formulairehotel " name="image2">
+            <label for="image">Select an image3 for hotel:</label>
+            <input type="file" id="image3" class="formulairehotel " name="image3">
+            <label for=" image">Select an image4 for hotel:</label>
+            <input type="file" id="image4" class="formulairehotel " name="image4">
+            <label for="description">Description for hotel:</label>
+            <textarea type="text" id="description" name="descriptionhotel" class="formulairehotel"></textarea>
+            <input type="submit" id="addhotel" value="Envoyer" class="formulairehotel-submit">
+        </form>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <script src="/script2.js ">
+    </script>
+</body>
+
+</html>

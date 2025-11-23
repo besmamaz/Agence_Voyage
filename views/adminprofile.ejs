@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style2.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <img src="./images/logo (2).png" alt="logo" style="height: 55px; width: 55px; margin-right: 10px;margin-left: 25px; margin-top: 15px;">
+            <span class="text1" style="margin-top: 25px;"><span class="logo" >T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="/admindashboardhotel">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhome">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhouse">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="/flightlist">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/cruiselist">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminsejour">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="/reservationlist">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminmessages">
+                    <i class='bx bxs-chat'></i>
+                    <span class="text">Messages Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="login.html" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+    <div class="container my-5">
+        <div style="margin-top:65px; margin-left:555px; width:700px">
+            <div class="col-4">
+                <div class="header" style="margin-top:90px; margin-left:35px;">
+                    <% if (admin && admin.firstnameadmin) { %>
+                        <h1 class="titlepage">This is
+                            <%= admin?.firstnameadmin || '' %>'s profile</h1>
+                        <% } %>
+                </div>
+                <div class="cardd">
+                    <div class="avatar-ctn">
+                        <img src="./avatar.png" class="avatar" alt="user profile picture" style="width:190px; height:190px">
+                    </div>
+                    <div class="cardd-body">
+
+                        <div class="profile-info">
+                            <% if (admin && admin.firstnameadmin) { %>
+                                <table class="tableprofile" id="tableprofile">
+                                    <tr>
+                                        <td class="label">First name:</td>
+                                        <td class="value">
+                                            <%= admin?.firstnameadmin || '' %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Last name:</td>
+                                        <td class="value">
+                                            <%= admin?.lastnameadmin || '' %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Email address:</td>
+                                        <td class="value">
+                                            <%= admin?.emailadmin || '' %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Phone number:</td>
+                                        <td class="value">
+                                            <%= admin?.phoneadmin || '' %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Date of birth:</td>
+                                        <td class="value">
+                                            <%= admin?.datebirth || '' %>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <% } else { %>
+                                    <p>Error: admin profile not found.</p>
+                                    <% } %>
+                                        <a href="/updateprofileadmin?idadmin=<%= admin.idadmin %>">
+                                            <button type="submit" class="btn" style="margin-left:245px">Update my profile</button>
+                                        </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--
+    <div class="mainn" id="flight">
+        <div class="headerhotelist">
+          <h1 class="titlepage">This is the admin profile</h1>
+        </div>
+        <% if (admin && admin.firstnameadmin) { %>
+        <table class="tableprofile">
+          <tr>
+            <td class="label">First name:</td>
+            <td class="value"><%= admin?.firstnameadmin || '' %></td>
+          </tr>
+          <tr>
+            <td class="label">Last name:</td>
+            <td class="value"><%= admin?.lastnameadmin || '' %></td>
+          </tr>
+          <tr>
+            <td class="label">Email address:</td>
+            <td class="value"><%= admin?.emailadmin || '' %></td>
+          </tr>
+          <tr>
+            <td class="label">Phone number:</td>
+            <td class="value"><%= admin?.phoneadmin || '' %></td>
+          </tr>
+          <tr>
+            <td class="label">Date of birth:</td>
+            <td class="value"><%= admin?.datebirth || '' %></td>
+          </tr>
+          <tr>
+            <td class="label">Password:</td>
+            <td class="value"><%= admin?.passwordadmin || '' %></td>
+          </tr>
+        </table>
+        <% } else { %>
+            <p>Error: Admin profile not found.</p>
+         <% } %>
+         <a href="/updateprofileadmin?idadmin=<%= admin.idadmin %>"><button type="submit" class="button" style="margin-left:50rem ; margin-top: 5rem;">Updat my profile</button></a>
+      </div>   -->
+
+        <script src="/script2.js "></script>
+</body>
+
+</html>

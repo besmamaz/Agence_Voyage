@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <i class='bx bxs-smile'></i>
+            <span class="text1"><span class="logo">T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="#">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bxs-badge-dollar'></i>
+                    <span class="text">OFF</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/flightlist">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/cruiselist" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+
+                <a href="#" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+
+
+    <!-- CONTENT -->
+    <section id="content">
+        <!-- NAVBAR -->
+        <nav>
+            <i class='bx bx-menu' style=" font-size: 34px;transition: all 0.2s ease-in-out; "></i>
+
+
+
+            <a href="#" class="profile">
+                <i class=" bx bxs-user-check" style="font-size: 55px; margin-left: 1080px;"></i>
+            </a>
+        </nav>
+    </section>
+    <div class="mainn" id="flight">
+        <div class="headerhotelist">
+            <button class="add" id="back"><i class="fa-solid fa-backward"></i>Back</button>
+            <script>
+                document.getElementById("back").addEventListener("click", function(event) {
+                    event.preventDefault(); // prevent the default link behavior
+                    window.history.go(-1); // navigate to the previous page
+                });
+            </script>
+            <h1 class="titlepage">this is the details for cruise tickets:</h1>
+
+        </div>
+        <table class="tablecruise">
+
+
+            <% flights.forEach(function(flight) { %>
+
+                <tr>
+                    <td class="td" colspan="2">Number Ticket :</td>
+                    <td class="tr">
+                        <%= flight.Numerobillet %>
+                    </td>
+
+                    <td class="td" colspan="2">num of cruise:</td>
+                    <td class="tr">
+
+                        <%= flight.numerocruise %>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="td" colspan="2">Origin:</td>
+                    <td class="tr">
+                        <%= flight.origine %>
+                    </td>
+                    <td class="td" colspan="2">Destination:</td>
+                    <td class="tr">
+                        <%= flight.destination %>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="td" colspan="2">Seaport origin:</td>
+                    <td class="tr">
+                        <%= flight.lieuorigine %>
+                    </td>
+
+                    <td class="td" colspan="2">Seaport destination:</td>
+                    <td class="tr">
+                        <%= flight.lieudistination %>
+                    </td>
+
+
+                </tr>
+                <tr>
+                    <td rowspan="5" class="td" colspan="2">Itinerary :</td>
+                    <td rowspan="5" class="tr">
+
+                        <% if (flight.itinerary) { %>
+                            <ul>
+
+                                <% flight.itinerary.forEach(country => { %>
+                                    <li>
+                                        <%= country %>
+                                    </li>
+                                    <% }); %>
+                            </ul>
+                            <% } %>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="td" colspan="2">Departure date and time</td>
+                    <td class="tr">
+                        <%= flight.datedepart %>
+                    </td>
+                    <td class="tr">
+                        <%= flight.heurdepart %>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="td" colspan="2">Date and time of arrival</td>
+                    <td class="tr">
+                        <%= flight.datearrive %>
+                    </td>
+                    <td class="tr">
+                        <%=flight.heurarrive%>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="td" colspan="2">Duration Departure:</td>
+                    <td class="tr">
+                        <%= flight.dureealler %>
+                    </td>
+                    <td class="td" colspan="2">Duration arrival:</td>
+                    <td class="tr">
+                        <%= flight.dureeretour %>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="td" colspan="2">Airline company name:</td>
+                    <td class="tr">
+                        <%= flight.nomcompanie %>
+                    </td>
+                    <td class="td" colspan="2">Outside cabin price:</td>
+                    <td class="tr">
+                        <%= flight.exterieure %>DZ
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="td" colspan="2">Inide cabin price: </td>
+                    <td class="tr">
+                        <%= flight.interieure %>DZ</td>
+                    <td class="td" colspan="2">Suite cabin price: </td>
+                    <td class="tr">
+                        <%= flight.suite %>DZ
+
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td class="td" colspan="2">Description:</td>
+                    <% const description = flight.description.split(',').join('\n') %>
+                        <td colspan="6" class="tr">
+                            <%= description %>
+                        </td>
+
+                </tr>
+
+                <% }); %>
+
+
+        </table>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="/script2.js ">
+    </script>
+</body>
+
+</html>

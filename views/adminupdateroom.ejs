@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="body">
+
+
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <i class='bx bxs-smile'></i>
+            <span class="text1"><span class="logo">T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="#">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bxs-badge-dollar'></i>
+                    <span class="text">OFF</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+
+                <a href="#" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+
+
+
+
+
+    <div class="update-room-form">
+        <a href="#" id="lastPageLinkkk"> <i class="fas fa-times"></i></a>
+
+        <script>
+            document.getElementById("lastPageLinkkk").addEventListener("click", function(event) {
+                event.preventDefault(); // prevent the default link behavior
+                window.history.go(-1); // navigate to the previous page
+            });
+        </script>
+
+        <form action="/updateroom/adminupdateroom" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="idhotel" value="<%= req.query.idhotel %>">
+            <input type="hidden" name="idroom" value="<%= req.query.idroom %>">
+            <h1>Update this room :</h1>
+            <h2 style="margin-top:10px; margin-bottom:10px ;">Make same change in your room service:</h2>
+
+            <label>New price full board :</label>
+            <input type="number" id="newprice" name="pricefullboard" class="formulaire-updateroom" placeholder="the new total price ">
+            <label>New price half board :</label>
+            <input type="number" id="newprice" name="pricehalfboard" class="formulaire-updateroom" placeholder="the new total price ">
+            <label>New price breakfast :</label>
+            <input type="number" id="newprice" name="pricebreakfast" class="formulaire-updateroom" placeholder="the new total price ">
+            <label>New price without board:</label>
+            <input type="number" id="newprice" name="pricewithoutboard" class="formulaire-updateroom" placeholder="the new total price ">
+            <label>New description for this room</label>
+            <textarea name="newdescriptionroom" class="formulaire-updateroom"></textarea>
+            <input type="submit" name="updateroom" value="Update" class="formulaire-updateroom-submit" id="updateroom-btn-<%= req.query.idroom %>">
+        </form>
+    </div>
+
+
+
+
+
+
+
+
+
+    <script src="/script2.js ">
+    </script>
+</body>
+
+</html>

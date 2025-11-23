@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <i class='bx bxs-smile'></i>
+            <span class="text1"><span class="logo">T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="#">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bxs-badge-dollar'></i>
+                    <span class="text">OFF</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+
+                <a href="#" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+
+
+    <!-- CONTENT -->
+    <section id="content">
+        <!-- NAVBAR -->
+        <nav>
+            <i class='bx bx-menu' style=" font-size: 34px;transition: all 0.2s ease-in-out; "></i>
+
+            <form action="#">
+                <div class="form-input">
+                    <input type="search" placeholder="Search Hotel by name  . . . . . .">
+                    <button type="submit" class="search-btn"><i class='bx bx-search' ></i></button>
+                </div>
+            </form>
+            <input type="checkbox" id="switch-mode" hidden>
+            <label for="switch-mode" class="switch-mode"></label>
+            <a href="#" class="notification">
+                <i class='bx bxs-bell' style="font-size: 35px; margin-top: 7px;"></i>
+                <span class="num">1</span>
+            </a>
+            <a href="#" class="profile">
+                <i class=" bx bxs-user-check" style="font-size: 55px;"></i>
+            </a>
+        </nav>
+    </section>
+
+    <div class="detailhotel">
+        <% hotels.forEach(function(hotel) { %>
+            <div class="header-detail">
+                <h1>Hotel Details</h1>
+                <button class="add"><a href="/addroom?idhotel=<%=hotel.idhotel %>" style="color:#fff;">ADD room to the hotel</a></button>
+
+            </div>
+            <table class="tablehoteldetail">
+                <thead>
+                    <tr>
+                        <th colspan="8 ">
+                            <h2>Hotel Images</h2>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td colspan="2 ">
+                            <img src="/images/uploaded_images/<%=hotel.imagehotel1%>" alt="Hotel Image" style="width:270px;height:150px; ">
+                        </td>
+                        <td colspan="2">
+                            <img src="/images/uploaded_images/<%=hotel.imagehotel2%>" alt="Hotel Image" style="width:270px;height:150px; ">
+                        </td>
+                        <td colspan="2">
+                            <img src="/images/uploaded_images/<%=hotel.imagehotel3%>" alt="Hotel Image" style="width:270px;height:150px; ">
+                        </td>
+                        <td colspan="2">
+                            <img src="/images/uploaded_images/<%=hotel.imagehotel4%>" alt="Hotel Image" style="width:270px;height:150px; ">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+
+                            <h3 style="color: var(--orange); margin-right: 5px;">name hotel :</h3>
+                            <h4>
+                                <%=hotel.nomhotel%>
+                            </h4>
+
+                        </td>
+                        <td colspan="2">
+
+                            <h3 style="color: var(--orange); margin-right: 5px;">email hotel :</h3>
+                            <h4>
+                                <%=hotel.emailhotel%>
+                            </h4>
+
+                        </td>
+                        <td colspan="4">
+
+                            <h3 style="color: var(--orange); margin-right: 5px;">number starso of hotel :</h3>
+                            <h4>
+                                <% if (hotel.nombretoile === 1) { %>
+                                    <span class="etoile">★</span>
+                                    <% } else if (hotel.nombretoile === 2) { %>
+                                        <span class="etoile">★★</span>
+                                        <% } else if (hotel.nombretoile === 3) { %>
+                                            <span class="etoile">★★★</span>
+                                            <% } else if (hotel.nombretoile === 4) { %>
+                                                <span class="etoile">★★★★</span>
+                                                <% } else if (hotel.nombretoile === 5) { %>
+                                                    <span class="etoile">★★★★★</span>
+                                                    <% } else { %>
+                                                        <span class="etoile">Unknown</span>
+                                                        <% } %>
+                            </h4>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+
+                            <h3 style="color: var(--orange); margin-right: 5px;">Ville hotel :</h3>
+                            <h4>
+                                <%=hotel.villehotel%>
+                            </h4>
+
+                        </td>
+                        <td colspan="2">
+
+                            <h3 style="color: var(--orange); margin-right: 5px;">Country hotel : </h3>
+                            <h4>
+                                <%=hotel.payshotel%>
+                            </h4>
+
+                        </td>
+                        <td colspan="4">
+
+                            <h3 style="color: var(--orange); margin-right: 5px;">total price:</h3>
+                            <h4>
+                                <%=hotel.prixtotal%>DZ
+                            </h4>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+
+                            <h3 style="color: var(--orange); margin-right: 5px;">Description:</h3>
+                            <h4>
+                                <%=hotel.description%>
+                            </h4>
+
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <h1> the Room of hotel</h1>
+            <% rooms.forEach(function(room) { %>
+                <table>
+                    <tbody>
+
+                        <tr>
+                            <td rowspan="8">
+                                <h4>
+                                    <%= room.idroom%>
+                                </h4>
+                            </td>
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); ">Type of room:</h3>
+                            </td>
+                            <td colspan="2">
+                                <h4>
+                                    <%= room.typeroom%>
+                                </h4>
+                            </td>
+                            <td colspan="3" rowspan="4">
+                                <h4>
+                                    <img src="/images/uploaded_images/<%=room.image%>" alt="Hotel Image" style="width:480px;height:250px; ">
+                                </h4>
+                            </td>
+                            <td colspan="2">
+
+                                <button class="button" style="background-color:blue;"><a href="/updateroom?idhotel=<%= hotel.idhotel %>&idroom=<%= room.idroom %>" style="color:#fff; ">Update </a></button>
+
+                            </td>
+                            <td colspan="2">
+
+                                <form method="POST" action="/deletroom/<%=hotel.idhotel%>/<%=room.idroom%>?_method=DELETE">
+                                    <button type="submit" class="button">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); ">price with full board: </h3>
+                            </td>
+                            <td colspan="2">
+                                <h4>
+                                    <%= room.pricefullboard%>DZ
+                                </h4>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); ">price with half board:</h3>
+                            </td>
+                            <td colspan="2">
+                                <h4>
+                                    <%= room.pricehalfboard%>DZ
+                                </h4>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); ">price with breakfast: </h3>
+                            </td>
+                            <td colspan="2">
+                                <h4>
+                                    <%= room.pricebreakfast%>DZ
+                                </h4>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); ">price without board: </h3>
+                            </td>
+                            <td colspan="2">
+                                <h4>
+                                    <%= room.pricewithoutboard%>DZ
+                                </h4>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); ">room number:</h3>
+                            </td>
+                            <td colspan="2">
+                                <h5>
+                                    <%= room.numberroom%>
+                                </h5>
+                            </td>
+                        </tr>
+                        <tr rowspan="2">
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); ">Description </h3>
+                            </td>
+                            <td colspan="2">
+                                <h4>
+                                    <%= room.description%>
+                                </h4>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="8">
+                                <h3>_____________________________________________________</h3>
+                            </td>
+                        </tr>
+
+
+                    </tbody>
+                </table>
+                <% }); %>
+                    <% }); %>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="/script2.js">
+    </script>
+</body>
+
+</html>
+
+
+
+
+<script src="/script2.js">
+</script>
+</body>
+
+</html>

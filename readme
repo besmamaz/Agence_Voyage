@@ -1,0 +1,67 @@
+# Travel Agency - Admin Panel
+
+## 💻 Description
+
+This project is the **admin side** of a Travel Agency management system.
+It allows admins to manage clients, bookings, destinations, and view statistics.
+
+## 🗂 Features
+
+* User management (add, edit, delete clients)
+* Booking management
+* Destination management
+* View analytics and statistics
+* Upload and manage images/resources
+
+## 🛠 Technologies
+
+* Frontend: HTML, CSS, JavaScript
+* Backend: express js / Node.js 
+* Database: MySQL / PostgreSQL
+* Others: REST API integration, authentication system
+
+## 📁 Folder Structure
+
+```
+Travel-Agency-Admin/
+│
+├── src/          ← backend code
+├── templates/    ← frontend HTML files
+├── static/       ← CSS, JS, images
+├── README.md
+├── requirements.txt (if Python/Django)
+└── .gitignore
+```
+
+## ⚙️ Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/USERNAME/Travel-Agency-Admin.git
+cd Travel-Agency-Admin
+```
+
+2. Install dependencies:
+
+```bash
+
+npm install                        # if Node.js
+```
+
+3. Setup database (MySQL)
+4. Run the backend server:
+
+```bash
+
+
+npm start                          # Node.js
+
+
+```
+
+
+
+## 📄 License
+
+MIT License

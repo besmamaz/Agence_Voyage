@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="style2.css">
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- ApexCharts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <img src="./images/logo (2).png" alt="logo" style="height: 55px; width: 55px; margin-right: 10px;margin-left: 25px; margin-top: 15px;">
+            <span class="text1" style="margin-top: 25px;"><span class="logo" >T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="/admindashboardhotel" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhome">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhouse">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="/flightlist">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/cruiselist">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminsejour">
+                    <i class='bx bxs-cube'></i>
+                    <span class="text">Packages</span>
+                </a>
+            </li>
+            <li>
+                <a href="/reservationlist">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminmessages">
+                    <i class='bx bxs-chat'></i>
+                    <span class="text">Messages Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+    <section id="content">
+        <!-- NAVBAR -->
+        <nav>
+            <i class='bx bx-menu' style=" font-size: 34px;transition: all 0.2s ease-in-out; "></i>
+            <a href="/adminprofile" class="profile">
+                <i class=" bx bxs-user-check" style="font-size: 55px; margin-left: 129rem;"></i>
+            </a>
+        </nav>
+    </section>
+    <!-- Main -->
+    <main class="main-container">
+        <div class="main-title">
+            <h2>DASHBOARD</h2>
+        </div>
+
+        <div class="main-cards">
+            <div class="card">
+                <a href="/admindashboardhotel">
+                    <div class="card-inner">
+                        <h3 style="color: white;font-size: 1.5rem;">HOTELS</h3>
+                        <i class='bx bxs-hotel' style="color: white;font-size: 3rem;"></i>
+                    </div>
+                    <h1 id="reservationCountttttt" style="color: white;font-size: 2.4rem;"></h1>
+                    <script>
+                        const reservationCountttttt = ('<%= reservationCountttttt %>');
+                        // Set the value of reservation count dynamically
+                        document.getElementById('reservationCountttttt').textContent = reservationCountttttt;
+                    </script>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="/admindashboardhouse">
+                    <div class="card-inner">
+                        <h3 style="color: white;font-size: 1.5rem;">HOUSES</h3>
+                        <i class=' bx bxs-institution' style="color: white;font-size: 3rem;"></i>
+                    </div>
+                    <h1 id="reservationCount" style="color: white;font-size: 2.4rem;"></h1>
+                    <script>
+                        const reservationCount = ('<%= reservationCount %>');
+                        // Set the value of reservation count dynamically
+                        document.getElementById('reservationCount').textContent = reservationCount;
+                    </script>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="/admindashboardpackage">
+                    <div class="card-inner">
+                        <h3 style="color: white;font-size: 1.5rem;">PACKAGES</h3>
+                        <i class='bx bxs-cube' style="color: white;font-size: 3rem;"></i>
+                    </div>
+                    <h1 id="reservationCountt" style="color: white;font-size: 2.4rem;"></h1>
+                    <script>
+                        const reservationCountt = ('<%= reservationCountt %>');
+                        // Set the value of reservation count dynamically
+                        document.getElementById('reservationCountt').textContent = reservationCountt;
+                    </script>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="/admindashboardcruise">
+                    <div class="card-inner">
+                        <h3 style="color: white;font-size: 1.5rem;">CRUISES</h3>
+                        <i class="fa-solid fa-ship" style="color: white; font-size: 3rem;"></i>
+                    </div>
+                    <h1 id="reservationCountttt" style="color: white; font-size: 2.4rem;"></h1>
+                    <script>
+                        const reservationCountttt = ('<%= reservationCountttt %>');
+                        // Set the value of reservation count dynamically
+                        document.getElementById('reservationCountttt').textContent = reservationCountttt;
+                    </script>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="/admindashboardvol">
+                    <div class="card-inner">
+                        <h3 style="color: white;font-size: 1.5rem;">VOLS</h3>
+                        <i class='bx bxs-plane' style="color: white;font-size: 3rem;"></i>
+                    </div>
+                    <h1 id="reservationCounttt" style="color: white;font-size: 2.4rem;"></h1>
+                    <script>
+                        const reservationCounttt = ('<%= reservationCounttt %>');
+                        // Set the value of reservation count dynamically
+                        document.getElementById('reservationCounttt').textContent = reservationCounttt;
+                    </script>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="/admindashboardclient">
+                    <div class="card-inner">
+                        <h3 style="color: white;font-size: 1.5rem;">CLIENTS</h3>
+                        <i class='bx bxs-user-detail' style="color: white;font-size: 3rem;"></i>
+                    </div>
+                    <h1 id="registrationCount" style="color: white;font-size: 2.4rem;"></h1>
+                    <script>
+                        const registrationCount = ('<%= registrationCount %>');
+                        // Set the value of reservation count dynamically
+                        document.getElementById('registrationCount').textContent = registrationCount;
+                    </script>
+                </a>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-container">
+                <canvas id="chart"></canvas>
+            </div>
+        </div>
+
+        <script>
+            const years = ('<%- JSON.stringify(years) %>');
+            const counts = ('<%- JSON.stringify(counts) %>');
+            const ctx = document.getElementById('chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: years,
+                    datasets: [{
+                        label: 'Reservations cruises',
+                        data: counts,
+                        backgroundColor: 'rgba(0, 123, 255, 0.5)',
+                        borderColor: 'rgba(0, 123, 255, 1)',
+                        borderWidth: 1,
+                        barThickness: 70,
+
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Count',
+                            },
+                            ticks: {
+                                precision: 0,
+                            },
+                        },
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Year',
+
+                            },
+                            grid: {
+                                display: false,
+                            },
+                            ticks: {
+                                display: true,
+                                autoSkip: false,
+                                fontSize: 10,
+                                align: 'center',
+                            },
+                        },
+                    },
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                    },
+                    layout: {
+                        padding: {
+                            left: 20, // Adjust the left padding as needed
+                            right: 20, // Adjust the right padding as needed
+                        },
+                    },
+                    indexAxis: 'x', // Set the axis to x-axis
+                    barSpacing: 90, // Adjust the space between bars
+
+                },
+            });
+        </script>
+
+
+        </div>
+    </main>
+
+    <!-- ApexCharts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

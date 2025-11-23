@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <img src="./images/logo (2).png" alt="logo" style="height: 55px; width: 55px; margin-right: 10px;margin-left: 25px; margin-top: 15px;">
+            <span class="text1" style="margin-top: 25px;"><span class="logo" >T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="/admindashboardhotel">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhome">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhouse">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="/flightlist" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/cruiselist">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminsejour">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="/reservationlist">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminmessages">
+                    <i class='bx bxs-chat'></i>
+                    <span class="text">Messages Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+
+    <!-- CONTENT -->
+    <section id="content">
+        <!-- NAVBAR -->
+        <nav>
+            <i class='bx bx-menu' style=" font-size: 34px;transition: all 0.2s ease-in-out; "></i>
+            <a href="/adminprofile" class="profile">
+                <i class=" bx bxs-user-check" style="font-size: 55px; margin-left: 129rem;"></i>
+            </a>
+        </nav>
+    </section>
+    <div class="main" id="flight">
+        <div class="headerhotelist">
+            <h1 class="titlepage">this is the list flight tickets:</h1>
+            <a href="/addflight"><button class="add" >ADD Ticket</button></a>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+
+                    <th>Num-Ticket and num flight</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th> Airoport Origin</th>
+                    <th> Airoport Destination</th>
+                    <th>Departure date and time</th>
+                    <th>Date and time of arrival</th>
+                    <th>Duration </th>
+                    <th>Airline company name</th>
+                    <th>economy class: </th>
+                    <th>First class: </th>
+                    <th>Business class:</th>
+
+                    <th colspan="2">
+                        <center>Action</center>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <% flights.forEach(function(flight) { %>
+                    <tr>
+
+                        <td>
+                            <%= flight.Numerobillet %>
+                                <%= flight.numeroflight %>
+                        </td>
+                        <td>
+                            <%= flight.origine %>
+                        </td>
+                        <td>
+                            <%= flight.destination %>
+                        </td>
+                        <td>
+                            <%= flight.lieuorigine %>
+                        </td>
+                        <td>
+
+                            <%= flight.lieudistination %>
+
+                        </td>
+
+                        <td>
+                            <%= flight.datedepart %>
+                                <%= flight.heurdepart %>
+                        </td>
+                        <td>
+                            <%= flight.datearrive %>
+                                <%= flight.heurarrive%>
+                        </td>
+                        <td>
+                            <h4>Departure</h4>
+                            <%= flight.dureealler %>
+                                <h4>Arrival
+                                </h4>
+                                <%= flight.dureeretour %>
+                        </td>
+                        <td>
+                            <%= flight.nomcompanie %>
+                        </td>
+                        <td>
+                            <%= flight.firstclassprice %>DZ
+
+                        </td>
+                        <td>
+                            <%= flight.businessclassprice %>DZ
+
+                        </td>
+                        <td>
+                            <%= flight.economiqueclassprice %>DZ
+
+                        </td>
+                        <td>
+                            <button><a href="/updateflight?idbillet=<%= flight.idbillet %>" class="fa-solid fa-pen button" style="color:blue; font-size: 15px; background-color: aliceblue;" ></a></button>
+                        </td>
+
+                        <td>
+                            <form method="POST" action="/deletflight/<%= flight.idbillet %>?_method=DELETE">
+                                <button type="submit" class="fas fa-times button" style="color:red; font-size: 25px; background-color: aliceblue;"></button>
+                            </form>
+
+                        </td>
+                    </tr>
+                    <% }); %>
+
+            </tbody>
+
+        </table>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="/script2.js ">
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style2.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <img src="./images/logo (2).png" alt="logo" style="height: 55px; width: 55px; margin-right: 10px;margin-left: 25px; margin-top: 15px;">
+            <span class="text1" style="margin-top: 25px;"><span class="logo" >T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="/admindashboardhotel">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhome">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhouse">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="/flightlist">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/cruiselist">
+                    <i class="fa-solid fa-ship"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminsejour" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="/reservationlist">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminmessages">
+                    <i class='bx bxs-chat'></i>
+                    <span class="text">Messages Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+    <!-- CONTENT -->
+    <section id="content">
+        <!-- NAVBAR -->
+        <nav>
+            <i class='bx bx-menu' style=" font-size: 34px;transition: all 0.2s ease-in-out; "></i>
+            <form action="/search-sejour" method="GET">
+                <div class="form-input">
+                    <input type="search" name="namesejour" placeholder="Search Sejour by name  . . . . . .">
+                    <button type="submit" class="search-btn"><i class='bx bx-search' ></i></button>
+                </div>
+            </form>
+            <a href="/adminprofile" class="profile">
+                <i class=" bx bxs-user-check" style="font-size: 55px;"></i>
+            </a>
+        </nav>
+    </section>
+    <div class="main hotel">
+        <div class="headerhotelist">
+            <h1 class="titlepage">this is the list off all sejours :</h1>
+            <a href="#"><button class="add" id="addhotel-btn">ADD sejour to the list</button></a>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>Ville sejour</th>
+                    <th>Contry sejour</th>
+                    <th>Total price</th>
+                    <th>Departure date</th>
+                    <th>Arrival date</th>
+                    <th>Activities</th>
+                    <th>Availability</th>
+                    <th>Hebergement</th>
+                    <th>Type sejour</th>
+                    <th>Transport</th>
+                    <th>image</th>
+                    <th colspan="3">
+                        <center>Action</center>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <% sejours.forEach(function(sejour){ %>
+                    <tr>
+                        <td>
+                            <%= sejour.idsejour %>
+                        </td>
+                        <td>
+                            <%= sejour.villesejour %>
+                        </td>
+                        <td>
+                            <%= sejour.payssejour %>
+                        </td>
+                        <td>
+                            <%= sejour.pricesejour %>DZ </td>
+                        <td>
+                            <%= sejour.departuredate.toISOString().slice(0,10) %>
+                        </td>
+                        <td>
+                            <%= sejour.arrivaldate.toISOString().slice(0,10) %>
+                        </td>
+                        <td>
+                            <%= sejour.activitiesejour %>
+                        </td>
+                        <td>
+                            <%= sejour.disponibilité %>
+                        </td>
+                        <td>
+                            <%= sejour.hebergement %>
+                        </td>
+                        <td>
+                            <%= sejour.typesejour %>
+                        </td>
+                        <td>
+                            <%= sejour.transport %>
+                        </td>
+                        <td> <img src="/images/uploaded_images/<%=sejour.imagesejour1%>" alt="sejour Image" style="width:300px;height:120px;"> </td>
+                        <td>
+                            <button><a href="/detailsejour/<%=sejour.idsejour%>" class="fa-solid fa-circle-info button" style="color:blue; font-size: 15px; background-color: aliceblue;" ></a></button>
+                        </td>
+                        <td>
+                            <button><a href="/updatesejour?idsejour=<%=sejour.idsejour %>" class="fa-solid fa-pen button" style="color:blue; font-size: 15px; background-color: aliceblue;" ></a></button>
+                        </td>
+                        <td>
+                            <form method="POST" action="/deletesejour/<%= sejour.idsejour %>?_method=DELETE">
+                                <button type="submit" class="fas fa-times button" style="color:red; font-size: 25px; background-color: aliceblue;"></button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }); %>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="add-hotel-form">
+        <i class="fas fa-times" id="formmmmmm-close"></i>
+        <form action="/addsejour/adminsejour" method="POST" enctype="multipart/form-data">
+            <h1>
+                <center>Add a New sejour To The List</center>
+            </h1>
+            <label>Ville sejour</label>
+            <input type="text" class="formulairehotel" id="villehotel" name="villesejour" placeholder="ville of sejour . . . . ">
+            <label>the Contry of sejour</label>
+            <input type="text" class="formulairehotel" id="payshotel" name="payssejour" placeholder=" contry of sejour . . . . ">
+            <label>Total price</label>
+            <input type="number" id="pricehotel" name="pricesejour" class="formulairehotel" placeholder="price">
+            <label>Departure date</label>
+            <input type="date" id="departdatesejour" name="departuresejour" class="formulairehotel" placeholder="departure date">
+            <label>Arrival date</label>
+            <input type="date" id="arrivedatesejour" name="arrivalsejour" class="formulairehotel" placeholder="arrival date">
+            <label>Activities</label>
+            <input type="text" id="activitiessejour" name="activitiessejour" class="formulairehotel" placeholder="activities sejour">
+            <label for="image">Select an image1 for sejour:</label>
+            <input type="file" id="image1" class="formulairehotel" name="image1">
+            <label for="image">Select an image2 for sejour:</label>
+            <input type="file" id="image2" class="formulairehotel" name="image2">
+            <label for="image">Select an image2 for sejour:</label>
+            <input type="file" id="image3" class="formulairehotel" name="image3">
+            <label for="image">Select an image2 for sejour:</label>
+            <input type="file" id="image4" class="formulairehotel" name="image4">
+            <label>Availability of places</label>
+            <input type="number" id="availability" name="availability" class="formulairehotel" placeholder="Availability sejour">
+            <label for="hebergement">Hebergemet for sejour:</label>
+            <input type="number" id="hebergement" name="hebergement" class="formulairehotel">
+            <label style="margin-right: 3rem;">Type of sejour :</label>
+            <select id="type" name="typesejour">
+                <option value="omra">Omra</option>
+                <option value="cruise">Cruise</option>
+                <option value="circuit">Circuit</option>
+                <option value="city">City</option>
+            </select><br>
+            <label for="transport">Transport of sejour : </label>
+            <input type="number" id="transport" name="transport" class="formulairehotel" placeholder="transport">
+            <label for="description">Description for sejour:</label>
+            <input type="text" id="description" name="descriptionsejour" class="formulairehotel">
+            <input type="submit" id="addhotel" value="Envoyer" class="formulairehotel-submit">
+        </form>
+    </div>
+
+    <script src="/script2.js "></script>
+
+</body>
+
+</html>

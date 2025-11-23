@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <img src="./images/logo (2).png" alt="logo" style="height: 55px; width: 55px; margin-right: 10px;margin-left: 25px; margin-top: 15px;">
+            <span class="text1" style="margin-top: 25px;"><span class="logo" >T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="/admindashboardhotel">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhome">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhouse">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="/flightlist">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/cruiselist">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminsejour">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="/reservationlist" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminmessages">
+                    <i class='bx bxs-chat'></i>
+                    <span class="text">Messages Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+
+
+    <!-- CONTENT -->
+    <section id="content">
+        <!-- NAVBAR -->
+        <nav>
+            <i class='bx bx-menu' style=" font-size: 34px;transition: all 0.2s ease-in-out; "></i>
+            <a href="/adminprofile" class="profile">
+                <i class=" bx bxs-user-check" style="font-size: 55px; margin-left: 129rem;"></i>
+            </a>
+        </nav>
+    </section>
+    <div class="main">
+
+        <div class="navresrv">
+            <a href="/reservationlist" class="nav"><i class="fa-solid fa-bed" style="cursor: pointer ;"><span style="padding-left: 3px; padding-right: 100px;">Rooms</span></i></a>
+            <a href="/reservationflight" class="nav" style="color:var(--orange);"><i class="fa-solid fa-plane"  style="cursor: pointer ;"><span style="padding-left: 3px; padding-right: 100px;">Flights</span></i></a>
+            <a href="reservationcruise" class="nav"><i class="fa-solid fa-anchor"  style="cursor: pointer ;  "><span style="padding-left: 3px; padding-right: 100px; ">cruise</span></i></a>
+            <a href="reservationsejour" class="nav"> <i class="fa-solid fa-cube" style="cursor: pointer ; "><span style="padding-left: 3px; padding-right: 100px;">package</span></i></a>
+            <a href="reservationhouse" class="nav"> <i class="fa-solid fa-house" style="cursor: pointer ;  "><span style="padding-left: 3px; padding-right: 100px; ">House</span></i></a>
+        </div>
+        <!--this is no confiremed-->
+        <div class="bodyres">
+            <h1 style="margin-bottom: 20px; margin-top: 50px;">This is the reservation non confirmed :</h1>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>id resarvation</th>
+                        <th>Passager</th>
+                        <th>Email</th>
+                        <th>Booking date</th>
+                        <th>check-in date</th>
+                        <th>check-out date</th>
+                        <th>ticket flight id</th>
+                        <th> info ticket</th>
+                        <th> Place</th>
+                        <th> Class</th>
+                        <th>total price</th>
+                        <th> card info</th>
+                        <th>action</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <% reservations.forEach(function(reservation) { %>
+                        <tr>
+
+                            <td>
+                                <%= reservation.idresarvationvol %>
+
+                            </td>
+                            <td>
+                                <%= reservation.nompassager %>
+                                    <%= reservation.prenompassager %>
+                                        <%= reservation.datenaissancepassager %>
+                                            <%= reservation.numpassport %>
+                            </td>
+                            <td>
+                                <%= reservation.mailclient %>
+
+                            </td>
+                            <td>
+                                <%= reservation.datereservation %>
+                            </td>
+                            <td>
+                                <%= reservation.datedepart %>
+                                    <%= reservation.heurdepart %>
+                            </td>
+                            <td>
+                                <%= reservation.datearrive %>
+                                    <%= reservation.heurarrive %>
+                            </td>
+                            <td>
+
+                                <%= reservation.idbilletvol %>
+
+                            </td>
+
+                            <td>
+
+                                <h5> flight:</h5>
+                                <%= reservation.numeroflight %>
+
+                                    <h5>airline:</h5>
+                                    <%= reservation.nomcompanie %>
+
+                            </td>
+                            <td>
+                                <h5>from:
+                                </h5>
+                                <%= reservation.origine%>
+                                    <h5>TO:
+                                    </h5>
+                                    <%= reservation.destination%>
+
+                            </td>
+                            <td>
+                                <%= reservation.class %>
+
+                            </td>
+
+                            <td>
+                                <%= reservation.prixtotale %>DZ
+
+                            </td>
+                            <td>
+                                <h5>name:</h5>
+                                <%= reservation.nomcarte %>
+                                    <h5>num:</h5>
+                                    <%= reservation.numcarte %>
+                                        <h5>type:</h5>
+                                        <%= reservation.typecarte %>
+                                            <h5>CVV:</h5>
+                                            <%= reservation.cvv %>
+                            </td>
+
+
+                            <td>
+                                <button class="button"><a href="/confirmflight?idresarvationvol=<%= reservation.idresarvationvol %>"style="color:white;" >confirm</a></button>
+                            </td>
+                            <% }); %>
+                        </tr>
+                </tbody>
+
+            </table>
+        </div>
+        <!--this is  confiremed-->
+        <div class="bodyres">
+            <h1 style="margin-bottom: 20px;margin-top: 100px;">This is the reservation confirmed :</h1>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>id resarvation</th>
+                        <th>Passager</th>
+                        <th>Email</th>
+                        <th>Booking date</th>
+                        <th>check-in date</th>
+                        <th>check-out date</th>
+                        <th>ticket light id</th>
+                        <th> info ticket</th>
+                        <th> place</th>
+                        <th> Class</th>
+
+                        <th>total price</th>
+                        <th> card info</th>
+
+
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <% reservationns.forEach(function(reservation) { %>
+                        <tr>
+
+                            <td>
+                                <%= reservation.idresarvationvol %>
+
+                            </td>
+                            <td>
+                                <%= reservation.nompassager %>
+                                    <%= reservation.prenompassager %>
+                                        <%= reservation.datenaissancepassager %>
+                            </td>
+                            <td>
+                                <%= reservation.mailclient %>
+
+                            </td>
+                            <td>
+                                <%= reservation.datereservation %>
+                            </td>
+                            <td>
+                                <%= reservation.datedepart %>
+                                    <%= reservation.datedepart %>
+                            </td>
+                            <td>
+                                <%= reservation.dateretour %>
+                                    <%= reservation.dateretour %>
+                            </td>
+                            <td>
+
+                                <%= reservation.idbilletvol %>
+
+                            </td>
+
+                            <td>
+
+                                <h5> flight:</h5>
+                                <%= reservation.numeroflight %>
+
+                                    <h5>airline:</h5>
+                                    <%= reservation.nomcompanie %>
+
+                            </td>
+                            <td>
+                                <h5>from:
+                                </h5>
+                                <%= reservation.origine%>
+                                    <h5>TO:
+                                    </h5>
+                                    <%= reservation.destination%>
+
+                            </td>
+                            <td>
+                                <%= reservation.class %>
+
+                            </td>
+
+                            <td>
+                                <%= reservation.prixtotale %>DZ
+
+                            </td>
+
+                            <td>
+                                <h5>name:</h5>
+                                <%= reservation.nomcarte %>
+                                    <h5>num:</h5>
+                                    <%= reservation.numcarte %>
+                                        <h5>type:</h5>
+                                        <%= reservation.typecarte %>
+                                            <h5>CVV:</h5>
+                                            <%= reservation.cvv %>
+                            </td>
+                            <td>
+                                <form method="POST" action="/deletresflight/<%= reservation.idresarvationvol%>?_method=DELETE">
+                                    <button type="submit" class="button delete">Delete</button>
+                                </form>
+
+                            </td>
+
+                            <% }); %>
+                        </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="/script2.js ">
+    </script>
+</body>
+
+</html>cript>
+</body>
+
+</html>

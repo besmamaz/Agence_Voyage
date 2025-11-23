@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="style2.css">
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <i class='bx bxs-smile'></i>
+            <span class="text1"><span class="logo">T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="/admindashboard" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhome">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhouse">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="/flightlist">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/cruiselist">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminsejour">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="/reservationlist">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminmessages">
+                    <i class='bx bxs-chat'></i>
+                    <span class="text">Messages Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+    <section id="content">
+        <!-- NAVBAR -->
+        <nav>
+            <i class='bx bx-menu' style=" font-size: 34px;transition: all 0.2s ease-in-out; "></i>
+            <a href="/adminprofile" class="profile">
+                <i class=" bx bxs-user-check" style="font-size: 55px; margin-left: 129rem;"></i>
+            </a>
+        </nav>
+    </section>
+    <!-- Main -->
+    <main class="main-container">
+        <div class="main-title">
+            <h2>DASHBOARD</h2>
+        </div>
+
+        <div class="main-cards">
+
+            <div class="card">
+                <div class="card-inner">
+                    <h3>HOTELS</h3>
+                    <span class="material-icons-outlined">inventory_2</span>
+                </div>
+                <h1>249</h1>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h3>HOTELS</h3>
+                    <span class="material-icons-outlined">inventory_2</span>
+                </div>
+                <h1>249</h1>
+            </div>
+            <div class="card">
+                <div class="card-inner">
+                    <h3>HOTELS</h3>
+                    <span class="material-icons-outlined">inventory_2</span>
+                </div>
+                <h1>249</h1>
+            </div>
+
+
+            <div class="card">
+                <div class="card-inner">
+                    <h3>HOUSES</h3>
+                    <span class="material-icons-outlined">category</span>
+                </div>
+                <h1>25</h1>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h3>CLIENTS</h3>
+                    <span class="material-icons-outlined">groups</span>
+                </div>
+                <h1>1500</h1>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <h3>VOLS</h3>
+                    <span class="material-icons-outlined">notification_important</span>
+                </div>
+                <h1>56</h1>
+            </div>
+
+        </div>
+
+        <div class="charts">
+
+            <div class="charts-card">
+                <h2 class="chart-title">Top 5 Products</h2>
+                <div id="bar-chart"></div>
+            </div>
+            <!--
+          <div class="charts-card">
+            <h2 class="chart-title">Purchase and Sales Orders</h2>
+            <div id="area-chart"></div>
+          </div>
+   -->
+        </div>
+    </main>
+    <!-- End Main -->
+
+    </div>
+
+    <!-- Scripts -->
+    <!-- ApexCharts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script>
+    <!-- Custom JS -->
+
+
+    <script>
+        // ---------- CHARTS ----------
+
+        // BAR CHART
+        var barChartOptions = {
+            series: [{
+                data: [10, 8, 6, 4, 2],
+                name: "Products",
+            }],
+            chart: {
+                type: "bar",
+                background: "transparent",
+                height: 350,
+                toolbar: {
+                    show: false,
+                },
+            },
+            colors: [
+                "#2962ff",
+                "#d50000",
+                "#2e7d32",
+                "#ff6d00",
+                "#583cb3",
+            ],
+            plotOptions: {
+                bar: {
+                    distributed: true,
+                    borderRadius: 4,
+                    horizontal: false,
+                    columnWidth: "40%",
+                }
+            },
+            dataLabels: {
+                enabled: false,
+            },
+            fill: {
+                opacity: 1,
+            },
+            grid: {
+                borderColor: "#55596e",
+                yaxis: {
+                    lines: {
+                        show: true,
+                    },
+                },
+                xaxis: {
+                    lines: {
+                        show: true,
+                    },
+                },
+            },
+            legend: {
+                labels: {
+                    colors: "#f5f7ff",
+                },
+                show: true,
+                position: "top",
+            },
+            stroke: {
+                colors: ["transparent"],
+                show: true,
+                width: 2
+            },
+            tooltip: {
+                shared: true,
+                intersect: false,
+                theme: "dark",
+            },
+            xaxis: {
+                categories: ["Laptop", "Phone", "Monitor", "Headphones", "Camera"],
+                title: {
+                    style: {
+                        color: "#f5f7ff",
+                    },
+                },
+                axisBorder: {
+                    show: true,
+                    color: "#55596e",
+                },
+                axisTicks: {
+                    show: true,
+                    color: "#55596e",
+                },
+                labels: {
+                    style: {
+                        colors: "#f5f7ff",
+                    },
+                },
+            },
+            yaxis: {
+                title: {
+                    text: "Count",
+                    style: {
+                        color: "#f5f7ff",
+                    },
+                },
+                axisBorder: {
+                    color: "#55596e",
+                    show: true,
+                },
+                axisTicks: {
+                    color: "#55596e",
+                    show: true,
+                },
+                labels: {
+                    style: {
+                        colors: "#f5f7ff",
+                    },
+                },
+            }
+        };
+
+        var barChart = new ApexCharts(document.querySelector("#bar-chart"), barChartOptions);
+        barChart.render();
+
+
+        // AREA CHART
+        var areaChartOptions = {
+            series: [{
+                name: "Purchase Orders",
+                data: [31, 40, 28, 51, 42, 109, 100],
+            }, {
+                name: "Sales Orders",
+                data: [11, 32, 45, 32, 34, 52, 41],
+            }],
+            chart: {
+                type: "area",
+                background: "transparent",
+                height: 350,
+                stacked: false,
+                toolbar: {
+                    show: false,
+                },
+            },
+            colors: ["#00ab57", "#d50000"],
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+            dataLabels: {
+                enabled: false,
+            },
+            fill: {
+                gradient: {
+                    opacityFrom: 0.4,
+                    opacityTo: 0.1,
+                    shadeIntensity: 1,
+                    stops: [0, 100],
+                    type: "vertical",
+                },
+                type: "gradient",
+            },
+            grid: {
+                borderColor: "#55596e",
+                yaxis: {
+                    lines: {
+                        show: true,
+                    },
+                },
+                xaxis: {
+                    lines: {
+                        show: true,
+                    },
+                },
+            },
+            legend: {
+                labels: {
+                    colors: "#f5f7ff",
+                },
+                show: true,
+                position: "top",
+            },
+            markers: {
+                size: 6,
+                strokeColors: "#1b2635",
+                strokeWidth: 3,
+            },
+            stroke: {
+                curve: "smooth",
+            },
+            xaxis: {
+                axisBorder: {
+                    color: "#55596e",
+                    show: true,
+                },
+                axisTicks: {
+                    color: "#55596e",
+                    show: true,
+                },
+                labels: {
+                    offsetY: 5,
+                    style: {
+                        colors: "#f5f7ff",
+                    },
+                },
+            },
+            yaxis: [{
+                title: {
+                    text: "Purchase Orders",
+                    style: {
+                        color: "#f5f7ff",
+                    },
+                },
+                labels: {
+                    style: {
+                        colors: ["#f5f7ff"],
+                    },
+                },
+            }, {
+                opposite: true,
+                title: {
+                    text: "Sales Orders",
+                    style: {
+                        color: "#f5f7ff",
+                    },
+                },
+                labels: {
+                    style: {
+                        colors: ["#f5f7ff"],
+                    },
+                },
+            }, ],
+            tooltip: {
+                shared: true,
+                intersect: false,
+                theme: "dark",
+            }
+        };
+
+        var areaChart = new ApexCharts(document.querySelector("#area-chart"), areaChartOptions);
+        areaChart.render();
+    </script>
+</body>
+
+</html>

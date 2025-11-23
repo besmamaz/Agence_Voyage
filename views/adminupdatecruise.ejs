@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="body">
+
+
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <i class='bx bxs-smile'></i>
+            <span class="text1"><span class="logo">T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="#">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bxs-badge-dollar'></i>
+                    <span class="text">OFF</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/adminflight">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admincruise" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+
+                <a href="#" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+
+
+
+
+
+    <div class="update-flight-form">
+        <a href="#" id="lastPageLinkkkkkk"> <i class="fas fa-times"></i></a>
+
+        <script>
+            document.getElementById("lastPageLinkkkkkk").addEventListener("click", function(event) {
+                event.preventDefault(); // prevent the default link behavior
+                window.history.go(-1); // navigate to the previous page
+            });
+        </script>
+
+        <form action="/updatecruise/adminupdatecruise" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="idbillet" value="<%= req.query.idbillet %>">
+            <h1>Update this Cruise ticket </h1>
+            <h3>Make same change in your cruise ticket :</h3>
+            <label> Number of  cruise ticket :</label>
+            <input type="text" id="numerobillet" name="numerobillet" class="formulaire-updatehotel" placeholder="numerobillet">
+            <label> Matricule cruise:</label>
+            <input type="text" id="matricule" name="matricule" class="formulaire-updatehotel" placeholder="matricule">
+            <label> itinerary:</label>
+            <input type="text" id="itineraire" name="itineraire" class="formulaire-updatehotel" placeholder="itinerarire">
+
+            <label> Departure date </label>
+            <input type="date" id="datedepart" name="datedepart" class="formulaire-updatehotel" placeholder="datedepart">
+            <label>Date  of arrival:</label>
+            <input type="date" id="datearrive" name="datearrive" class="formulaire-updatehotel" placeholder="datearrive">
+            <label> Departure hour </label>
+            <input type="text" id="heurdepart" name="heurdepart" class="formulaire-updatehotel" placeholder="like xh ymin">
+            <label> arrival hour </label>
+            <input type="text" id="heurarrive" name="heurarrive" class="formulaire-updatehotel" placeholder="like xh ymin">
+            <label> Outside cabin price:</label>
+            <input type="number" id="economiqueclassprice" name="economiqueclassprice" class="formulaire-updatehotel" placeholder=".....">
+            <label> Inside cabin price:</label>
+            <input type="number" id="firstclassprice" name="firstclassprice" class="formulaire-updatehotel" placeholder=".....">
+            <label>Suite price:</label>
+            <input type="number" id="businessclassprice" name="businessclassprice" class="formulaire-updatehotel" placeholder=".....">
+            <label> new description :</label>
+            <input type="text" id="description" name="description" class="formulaire-updatehotel" placeholder=".......">
+
+            <input type="submit" name="updateflight" value="Update flight ticket" class="formulaire-updatehotel-submit" id="updatehotel-btn-<%= req.query.idhotel %>">
+        </form>
+    </div>
+
+
+
+
+
+
+
+
+
+    <script src="/script2.js ">
+    </script>
+</body>
+
+</html>

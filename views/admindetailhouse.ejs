@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style2.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <img src="/images/logo (2).png" alt="logo" style="height: 55px; width: 55px; margin-right: 10px;margin-left: 25px; margin-top: 15px;">
+            <span class="text1" style="margin-top: 25px;"><span class="logo" >T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="/admindashboardhotel">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhome">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhouse" style="background-color: var(--orange); border-radius: 15px;">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="/flightlist">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/cruiselist">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminsejour">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="/reservationlist">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminmessages">
+                    <i class='bx bxs-chat'></i>
+                    <span class="text">Messages Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+    <!-- CONTENT -->
+    <section id="content">
+        <!-- NAVBAR -->
+        <nav>
+            <i class='bx bx-menu' style=" font-size: 34px;transition: all 0.2s ease-in-out;"></i>
+            <a href="/adminprofile" class="profile">
+                <i class=" bx bxs-user-check" style="font-size: 55px;margin-left: 129rem;"></i>
+            </a>
+        </nav>
+    </section>
+
+    <div class="detailhouse">
+        <center>
+            <% houses.forEach(function(house) { %>
+                <div class="header-detail">
+                    <h1>House Details</h1>
+                </div>
+                <table class="tablehousedetail">
+                    <thead>
+                        <tr>
+                            <th colspan="8 ">
+                                <h2>House Images</h2>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="2 ">
+                                <img src="/images/uploaded_images/<%=house.imagehouse1%>" alt="House Image" style="width:270px;height:150px; ">
+                            </td>
+                            <td colspan="2">
+                                <img src="/images/uploaded_images/<%=house.imagehouse2%>" alt="House Image" style="width:270px;height:150px; ">
+                            </td>
+                            <td colspan="2">
+                                <img src="/images/uploaded_images/<%=house.imagehouse3%>" alt="House Image" style="width:270px;height:150px; ">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2 ">
+                                <img src="/images/uploaded_images/<%=house.imagehouse4%>" alt="House Image" style="width:270px;height:150px; ">
+                            </td>
+                            <td colspan="2">
+                                <img src="/images/uploaded_images/<%=house.imagehouse5%>" alt="House Image" style="width:270px;height:150px; ">
+                            </td>
+                            <td colspan="2">
+                                <img src="/images/uploaded_images/<%=house.imagehouse6%>" alt="House Image" style="width:270px;height:150px; ">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); margin-right: 5px;">Ville house :</h3>
+                                <h4>
+                                    <%=house.villehouse%>
+                                </h4>
+                            </td>
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); margin-right: 5px;">Country house : </h3>
+                                <h4>
+                                    <%=house.payshouse%>
+                                </h4>
+                            </td>
+                            <td colspan="4">
+                                <h3 style="color: var(--orange); margin-right: 5px;">total price:</h3>
+                                <h4>
+                                    <%=house.pricehouse%>DZ </h4>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <h3 style="color: var(--orange); margin-right: 5px;">Surface:</h3>
+                                <h4>
+                                    <%=house.surface%>
+                                </h4>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="tablehousedetail">
+                    <tbody>
+                        <tr>
+                            <td colspan="6"></td>
+                            <td colspan="4">
+                                <h3 style="color: var(--orange); margin-right: 5px;">Description:</h3>
+                                <h4>
+                                    <%=house.description%>
+                                </h4>
+                            </td>
+                            <td colspan="2"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <% }); %>
+        </center>
+    </div>
+
+    <script src="/script2.js"></script>
+
+</body>
+
+</html>

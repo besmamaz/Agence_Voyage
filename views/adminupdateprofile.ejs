@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adminTravel</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="/style2.css">
+</head>
+
+<body class="body">
+
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+        <a href="#" class="brand">
+            <img src="./images/logo (2).png" alt="logo" style="height: 55px; width: 55px; margin-right: 10px;margin-left: 25px; margin-top: 15px;">
+            <span class="text1" style="margin-top: 25px;"><span class="logo" >T</span>ravel</span>
+        </a>
+        <ul class="side-menu top">
+            <li class="active">
+                <a href="/admindashboardhotel">
+                    <i class='bx bxs-dashboard'></i>
+                    <span class="text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhome">
+                    <i class='bx bxs-user-detail'></i>
+                    <span class="text">Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhotel">
+                    <i class='bx bxs-hotel'></i>
+                    <span class="text">hotel</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminhouse">
+                    <i class=' bx bxs-institution'></i>
+                    <span class="text">House</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminflight">
+                    <i class='bx bxs-plane'></i>
+                    <span class="text">Flight Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admincruise">
+                    <i class="fa-solid fa-ship" style="margin-left:10px; margin-right:10px;"></i>
+                    <span class="text">Cruise Tickets</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminsejour">
+                    <i class=' bx bxs-cube'></i>
+                    <span class="text">Sejour</span>
+                </a>
+            </li>
+            <li>
+                <a href="/reservationlist">
+                    <i class=' bx bxs-bell-ring'></i>
+                    <span class="text">Reservation Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/adminmessages">
+                    <i class='bx bxs-chat'></i>
+                    <span class="text">Messages Clients</span>
+                </a>
+            </li>
+            <li>
+                <a href="/" class="logout">
+                    <i class='bx bxs-log-out-circle'></i>
+                    <span class="text">LOGout</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+    <div class="update-flight-form">
+        <a href="#" id="lastPageLinkkkkkk"> <i class="fas fa-times"></i></a>
+        <script>
+            document.getElementById("lastPageLinkkkkkk").addEventListener("click", function(event) {
+                event.preventDefault(); // prevent the default link behavior
+                window.history.go(-1); // navigate to the previous page
+            });
+        </script>
+
+        <form action="/updateprofileadmin/adminupdateprofile" method="POST" enctype="multipart/form-data" style="padding: 20px; margin: 20px;" onsubmit="return validateForm()">
+            <input type="hidden" name="idadmin" value="<%= req.query.idadmin %>">
+            <h1>Update profile</h1>
+            <label>Old password</label>
+            <input type="password" id="password" name="password" class="formulaire-updatehotel" placeholder="old password">
+            <label>New First name</label>
+            <input type="text" id="newfirstname" name="newfirstname" class="formulaire-updatehotel" placeholder="new first name">
+            <label>New Last name</label>
+            <input type="text" id="newlastname" name="newlastname" class="formulaire-updatehotel" placeholder="new last name">
+            <label>New email</label>
+            <input type="email" id="newemail" name="newemail" class="formulaire-updatehotel" placeholder="new email">
+            <label>New phone number</label>
+            <input type="text" id="newphone" name="newphone" class="formulaire-updatehotel" placeholder="new phone number" pattern="[0-9]{10}" required>
+            <label>New Date of birth</label>
+            <input type="date" id="newbirthday" name="newbirthday" class="formulaire-updatehotel">
+            <label>New password</label>
+            <input type="password" id="newpassword" name="newpassword" class="formulaire-updatehotel" placeholder="new password">
+            <label>Confirm New password</label>
+            <input type="password" id="newpasswordconfirm" name="newpasswordconfirm" class="formulaire-updatehotel" placeholder="confirm new password">
+            <div id="errorMessage" style="font-size: 13px; color: red;"></div>
+            <input type="submit" name="updateprofile" value="Update" class="formulaire-updatehotel-submit" id="updatehotel-btn-<%= req.query.idadmin %>" onclick="return validateForm();">
+        </form>
+        <script>
+            function validateForm() {
+                var oldpassInput = document.getElementById("password");
+                var firstnameInput = document.getElementById("newfirstname");
+                var lastnameInput = document.getElementById("newlastname");
+                var emailInput = document.getElementById("newemail");
+                var phoneInput = document.getElementById("newphone");
+                var birthdayInput = document.getElementById("newbirthday");
+                var passwordInput = document.getElementById("newpassword");
+                var passwordConfirmInput = document.getElementById("newpasswordconfirm");
+                var errorMessage = document.getElementById("errorMessage");
+
+                if (
+                    firstnameInput.value.trim() === "" ||
+                    lastnameInput.value.trim() === "" ||
+                    emailInput.value.trim() === "" ||
+                    phoneInput.value.trim() === "" ||
+                    birthdayInput.value.trim() === "" ||
+                    passwordInput.value.trim() === "" ||
+                    passwordConfirmInput.value.trim() === ""
+                ) {
+                    errorMessage.textContent = "Please fill in all the fields.";
+                    return false; // Prevent form submission
+                }
+                if (passwordInput.value.length < 8) {
+                    errorMessage.textContent = "Password must be at least 8 characters long.";
+                    return false; // Prevent form submission
+                }
+                if (passwordConfirmInput.value !== passwordInput.value) {
+                    errorMessage.textContent = "Passwords do not match.";
+                    return false; // Prevent form submission
+                }
+            }
+
+            const phoneInput = document.getElementById('newphone');
+            const phoneErrorMessage = document.getElementById('phoneErrorMessage');
+            phoneInput.addEventListener('input', function() {
+                const phonePattern = /^\d{10}$/; // Modify the regex pattern as per your requirements              
+                if (phonePattern.test(phoneInput.value)) {
+                    phoneErrorMessage.textContent = '';
+                } else {
+                    phoneErrorMessage.textContent = 'Invalid phone number. Please enter a 10-digit phone number.';
+                }
+            });
+            var today = new Date().toISOString().split('T')[0];
+            document.getElementById("newbirthday").setAttribute("max", today);
+        </script>
+    </div>
+
+    <script src="/script2.js "></script>
+
+</body>
+
+</html>

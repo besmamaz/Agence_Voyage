@@ -1,0 +1,1840 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700&display=swap');
+ :root {
+    --orange: #ffa500;
+}
+
+* {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-transform: capitalize;
+    outline: none;
+    border: none;
+    transition: all .2s linear;
+    text-decoration: none;
+}
+
+ ::selection {
+    background: var(--orange);
+    color: #fff;
+}
+
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+    scroll-padding-top: 6rem;
+    scroll-behavior: smooth;
+}
+
+.heading {
+    text-align: center;
+    padding: 2.5rem 0;
+}
+
+.heading span {
+    font-size: 3.5rem;
+    background: rgba(255, 165, 0, .2);
+    color: var(--orange);
+    border-radius: .5rem;
+    padding: .2rem 1rem;
+}
+
+.heading span.space {
+    background: none;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--orange);
+    color: #fff;
+    padding: .8rem 3rem;
+    border: .2rem solid var(--orange);
+    cursor: pointer;
+    font-size: 1.7rem;
+}
+
+.btn:hover {
+    background: rgba(255, 165, 0, .2);
+    color: var(--orange);
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #333;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 9%;
+    text-decoration: none;
+}
+
+header .logo {
+    font-size: 2.5rem;
+    font-weight: bolder;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+header .logo span {
+    color: var(--orange);
+}
+
+header .navbar a {
+    color: #fff;
+    font-size: 2rem;
+    margin: 0 .8rem;
+}
+
+header .navbar a:hover {
+    color: var(--orange);
+}
+
+header .icons i {
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+    margin-right: 2rem;
+}
+
+header .icons i:hover {
+    color: var(--orange);
+}
+
+header .search-bar-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 1.5rem 2rem;
+    background: #333;
+    border-top: .1rem solid rgba(255, 255, 255, .2);
+    display: flex;
+    align-items: center;
+    z-index: 1001;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+}
+
+header .search-bar-container.active {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+header .search-bar-container #searchh-bar {
+    text-decoration: none;
+    color: #fff;
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    margin: 0 .8rem;
+    padding: 2rem 9%;
+}
+
+header .search-bar-container #searchh-bar:hover {
+    color: var(--orange);
+}
+
+.search-bar-hotel {
+    position: fixed;
+    top: -120%;
+    left: 0;
+    z-index: 10000;
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0, 0, 0, .7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-bar-container #hotel-btn :hover {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
+.search-bar-container #flight-btn :hover {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
+.search-bar-container #train-btn :hover {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
+.search-bar-container #cruise-btn :hover {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
+.search-bar-hotel.active {
+    top: 0;
+}
+
+.search-bar-hotel form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 70rem;
+    background-image: url(hotelSearch1.jpg);
+}
+
+.search-bar-hotel #formm-close {
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.search-bar-hotel form .inputBox {
+    padding: .5rem 0;
+}
+
+.search-bar-hotel form .inputBox input {
+    padding: 1rem;
+    border-radius: 5px;
+    width: 60%;
+    font-size: 1.7rem;
+    color: #333;
+    text-transform: none;
+}
+
+.search-bar-hotel form .inputBox h3 {
+    font-size: 2rem;
+    padding: 1rem 0;
+    color: #666;
+}
+
+.search-bar-flight {
+    position: fixed;
+    top: -120%;
+    left: 0;
+    z-index: 10000;
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0, 0, 0, .7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-bar-flight.active {
+    top: 0;
+}
+
+.search-bar-flight form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 70rem;
+    background-image: url(flightSearch.jpg);
+    background-position: 80%;
+}
+
+.search-bar-flight #formmm-close {
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.search-bar-flight form .inputBox {
+    padding: .5rem 0;
+}
+
+.search-bar-flight form .inputBox input {
+    padding: 1rem;
+    border-radius: 5px;
+    width: 60%;
+    font-size: 1.7rem;
+    color: #333;
+    text-transform: none;
+}
+
+.search-bar-flight form .inputBox h3 {
+    font-size: 2rem;
+    padding: 1rem 0;
+    color: #666;
+}
+
+.search-bar-train {
+    position: fixed;
+    top: -120%;
+    left: 0;
+    z-index: 10000;
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0, 0, 0, .7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-bar-train.active {
+    top: 0;
+}
+
+.search-bar-train form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 70rem;
+    background-image: url(trainSearch.jpg);
+    background-position: 80%;
+}
+
+.search-bar-train #formmmm-close {
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.search-bar-train form .inputBox {
+    padding: .5rem 0;
+}
+
+.search-bar-train form .inputBox input {
+    padding: 1rem;
+    border-radius: 5px;
+    width: 60%;
+    font-size: 1.7rem;
+    color: #333;
+    text-transform: none;
+}
+
+.search-bar-train form .inputBox h3 {
+    font-size: 2rem;
+    padding: 1rem 0;
+    color: #666;
+}
+
+.search-bar-cruise {
+    position: fixed;
+    top: -120%;
+    left: 0;
+    z-index: 10000;
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0, 0, 0, .7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-bar-cruise.active {
+    top: 0;
+}
+
+.search-bar-cruise form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 70rem;
+    background-image: url(cruiseSearch1.jpg);
+}
+
+.search-bar-cruise #formmmmm-close {
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.search-bar-cruise form .inputBox {
+    padding: .5rem 0;
+}
+
+.search-bar-cruise form .inputBox input {
+    padding: 1rem;
+    border-radius: 5px;
+    width: 60%;
+    font-size: 1.7rem;
+    color: #333;
+    text-transform: none;
+}
+
+.search-bar-cruise form .inputBox h3 {
+    font-size: 2rem;
+    padding: 1rem 0;
+    color: #666;
+}
+
+.login-form-container {
+    position: fixed;
+    top: -120%;
+    left: 0;
+    z-index: 10000;
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0, 0, 0, .7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-form-container.active {
+    top: 0;
+}
+
+.login-form-container form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 50rem;
+}
+
+.login-form-container form h3 {
+    font-size: 3rem;
+    color: #444;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.login-form-container form .box {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.7rem;
+    color: #333;
+    margin: .6rem 0;
+    border: .1rem solid rgba(0, 0, 0, .3);
+    text-transform: none;
+}
+
+.login-form-container form .box:focus {
+    border-color: var(--orange);
+}
+
+.login-form-container form #remember {
+    margin: 2rem 0;
+}
+
+.login-form-container form label {
+    font-size: 1.5rem;
+}
+
+.login-form-container form .btn {
+    display: block;
+    width: 100%;
+}
+
+.login-form-container form p {
+    padding: .5rem 0;
+    font-size: 1.5rem;
+    color: #666;
+}
+
+.login-form-container form p a {
+    color: var(--orange);
+}
+
+.login-form-container form p a:hover {
+    color: #333;
+    text-decoration: underline;
+}
+
+.login-form-container #form-close {
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/*mediaquery*/
+
+#menu-bar {
+    color: #fff;
+    border: .1rem solid #fff;
+    border-radius: .5rem;
+    font-size: 3rem;
+    padding: .5rem 1.2rem;
+    cursor: pointer;
+    display: none;
+}
+
+@media(max-width:1000px) {
+    html {
+        font-size: 55%;
+    }
+}
+
+@media(max-width:990px) {
+    header {
+        padding: 2rem;
+    }
+    section {
+        padding: 2rem;
+    }
+}
+
+@media(max-width:766px) {
+    #menu-bar {
+        display: initial;
+    }
+    header .navbar {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background: #333;
+        border-top: .1rem solid rgba(255, 255, 255, .2);
+        padding: 1rem 2rem;
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    }
+    header .navbar.active {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    header .navbar a {
+        display: block;
+        border-radius: .5rem;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        background: #555;
+    }
+}
+
+
+/*homePage*/
+
+.carousel-caption {
+    top: 35%;
+    bottom: initial!important;
+}
+
+.carousel-caption h1 {
+    color: var(--orange);
+    padding: 25px 0;
+    background: rgba(0, 0, 0, 0.493);
+    margin-left: 200px;
+    margin-right: 200px;
+    border-radius: 15px;
+    font-size: 40px;
+}
+
+.carousel-caption h2 {
+    color: var(--orange);
+    padding: 25px 0;
+    background: rgba(0, 0, 0, 0.493);
+    margin-left: 200px;
+    margin-right: 200px;
+    border-radius: 15px;
+    font-size: 40px;
+}
+
+.carousel-caption h3 {
+    color: var(--orange);
+    padding: 25px 0;
+    background: rgba(0, 0, 0, 0.493);
+    margin-left: 200px;
+    margin-right: 200px;
+    border-radius: 15px;
+    font-size: 40px;
+}
+
+.carousel-caption h1:hover {
+    color: #fff;
+    background-color: #ffa500;
+}
+
+.carousel-caption h2:hover {
+    color: #fff;
+    background-color: #ffa500;
+}
+
+.carousel-caption h3:hover {
+    color: #fff;
+    background-color: #ffa500;
+}
+
+.contact .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.contact .row .image {
+    flex: 1 1 35rem;
+}
+
+.contact .row .image img {
+    width: 100%;
+}
+
+.contact .row form {
+    flex: 1 1 50rem;
+    padding: 2rem;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, .1);
+    border-radius: .5rem;
+}
+
+.contact .row form .inputBox {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.contact .row form .inputBox input,
+.contact .row form textarea {
+    width: 49%;
+    margin: 1rem 0;
+    padding: 1rem;
+    font-size: 1.7rem;
+    color: #333;
+    background: #f7f7f7;
+    text-transform: none;
+}
+
+.contact .row form textarea {
+    height: 15rem;
+    resize: none;
+    width: 100%;
+}
+
+
+/*footer*/
+
+.footer {
+    background: #333;
+}
+
+.footer .box-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.footer .box-container .box {
+    padding: 1rem 0;
+    flex: 1 1 25rem;
+}
+
+.footer .box-container .box h3 {
+    font-size: 2.5rem;
+    padding: .7rem 0;
+    color: #fff;
+}
+
+.footer .box-container .box p {
+    font-size: 1.5rem;
+    padding: .7rem 0;
+    color: #eee;
+}
+
+.footer .box-container .box a {
+    display: block;
+    font-size: 1.5rem;
+    padding: .7rem 0;
+    color: #eee;
+}
+
+.footer .box-container .box a:hover {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
+.footer .credit {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 1rem;
+    font-size: 2rem;
+    font-weight: normal;
+    color: #fff;
+    border-top: .1rem solid rgba(255, 255, 255, .2);
+}
+
+.footer .credit span {
+    color: var(--orange);
+}
+
+.footer .credit {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 1rem;
+    font-size: 2rem;
+    font-weight: normal;
+    color: #fff;
+    border-top: .1rem solid rgba(255, 255, 255, .2);
+}
+
+.footer .credit span {
+    color: var(--orange);
+}
+
+
+/*admin side*/
+
+
+/* SIDEBAR */
+
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100%;
+    background: var(--light);
+    z-index: 2000;
+    font-family: var(--lato);
+    transition: .3s ease;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    background-color: #333;
+    border-radius: 10px;
+    color: #f7f7f7;
+}
+
+#sidebar::--webkit-scrollbar {
+    display: none;
+}
+
+#sidebar.hide {
+    width: 60px;
+}
+
+#sidebar .brand {
+    font-size: 24px;
+    font-weight: 700;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    color: var(--blue);
+    position: sticky;
+    top: 0;
+    left: 0;
+    background: var(--light);
+    z-index: 500;
+    padding-bottom: 20px;
+    box-sizing: content-box;
+}
+
+#sidebar .brand .text1 .logo {
+    font-size: 24px;
+    color: var(--orange)
+}
+
+#sidebar .brand .bx {
+    min-width: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+#sidebar .side-menu {
+    width: 100%;
+    margin-top: 48px;
+}
+
+#sidebar .side-menu li {
+    height: 48px;
+    background: transparent;
+    margin-left: 6px;
+    border-radius: 48px 0 0 48px;
+    padding: 4px;
+}
+
+#sidebar .side-menu li.active {
+    background: var(--grey);
+    position: relative;
+}
+
+#sidebar .side-menu li.active::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    top: -40px;
+    right: 0;
+    box-shadow: 20px 20px 0 var(--grey);
+    z-index: -1;
+}
+
+#sidebar .side-menu li.active::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    bottom: -40px;
+    right: 0;
+    box-shadow: 20px -20px 0 var(--grey);
+    z-index: -1;
+}
+
+#sidebar .side-menu li a {
+    width: 100%;
+    height: 100%;
+    background: var(--light);
+    display: flex;
+    align-items: center;
+    border-radius: 48px;
+    font-size: 16px;
+    color: var(--dark);
+    white-space: nowrap;
+    overflow-x: hidden;
+}
+
+#sidebar .side-menu.top li.active a {
+    color: var(--blue);
+}
+
+#sidebar.hide .side-menu li a {
+    width: calc(48px - (4px * 2));
+    transition: width .3s ease;
+}
+
+#sidebar .side-menu li a.logout {
+    color: var(--red);
+}
+
+#sidebar .side-menu.top li a:hover {
+    background-color: var(--orange);
+    border-radius: 15px;
+}
+
+#sidebar .side-menu li a .bx {
+    min-width: calc(60px - ((4px + 6px) * 2));
+    display: flex;
+    justify-content: center;
+}
+
+
+/*content */
+
+#content {
+    position: relative;
+    width: calc(100% - 280px);
+    left: 280px;
+    transition: .3s ease;
+}
+
+#sidebar.hide~#content {
+    width: calc(100% - 60px);
+    left: 60px;
+}
+
+
+/* NAVBAR */
+
+#content nav {
+    margin: 20px;
+    margin-left: 2px;
+    padding: 0 0px;
+    display: flex;
+    align-items: center;
+    grid-gap: 24px;
+    font-family: var(--lato);
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+#content nav::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    bottom: -40px;
+    left: 0;
+    border-radius: 50%;
+    box-shadow: -20px -20px 0 var(--light);
+}
+
+#content nav a {
+    color: var(--dark);
+}
+
+#content nav .bx.bx-menu {
+    cursor: pointer;
+    color: var(--dark);
+}
+
+#content nav .nav-link {
+    font-size: 16px;
+    transition: .3s ease;
+}
+
+#content nav .nav-link:hover {
+    color: var(--blue);
+}
+
+#content nav form {
+    max-width: 400px;
+    width: 100%;
+    margin-right: auto;
+}
+
+#content nav form .form-input {
+    display: flex;
+    align-items: center;
+    height: 36px;
+}
+
+#content nav form .form-input input {
+    flex-grow: 1;
+    padding: 0 16px;
+    height: 100%;
+    border: none;
+    background: var(--grey);
+    border-radius: 36px 0 0 36px;
+    outline: none;
+    width: 100%;
+    color: var(--dark);
+}
+
+#content nav form .form-input button {
+    width: 36px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--blue);
+    color: var(--light);
+    font-size: 18px;
+    border: none;
+    outline: none;
+    border-radius: 0 36px 36px 0;
+    cursor: pointer;
+}
+
+#content nav .notification {
+    font-size: 20px;
+    position: relative;
+}
+
+#content nav .notification .num {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--light);
+    background: var(--red);
+    color: var(--light);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#content nav .profile img {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#content nav .switch-mode {
+    display: block;
+    min-width: 50px;
+    height: 25px;
+    border-radius: 25px;
+    background: var(--grey);
+    cursor: pointer;
+    position: relative;
+}
+
+#content nav .switch-mode::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    bottom: 2px;
+    width: calc(25px - 4px);
+    background: var(--blue);
+    border-radius: 50%;
+    transition: all .3s ease;
+}
+
+#content nav #switch-mode:checked+.switch-mode::before {
+    left: calc(100% - (25px - 4px) - 2px);
+}
+
+.bx-menu:hover {
+    transform: scale(1.2);
+    background-color: var(--orange);
+    font-size: 45px
+}
+
+.main {
+    margin-left: 18%;
+    background-color: #0000000c;
+    border-radius: 10px;
+    padding: 40px;
+}
+
+.main .headerhotelist {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.main .headerhotelist .add {
+    background-color: rgba(37, 37, 243, 0.877);
+    padding: 10px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.main .headerhotelist .add:hover {
+    background-color: #ffa500;
+    transition: 0.5s;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.main .table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.main thead {
+    background-color: var(--orange);
+    font-size: 15px;
+}
+
+.main th,
+td {
+    padding: 12px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.main th {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.main tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.main tbody tr:hover {
+    background-color: #ffffff;
+}
+
+.main .table .button {
+    background-color: rgba(37, 37, 243, 0.877);
+    color: aliceblue;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.main .table .button.delete {
+    background-color: rgb(255, 0, 0);
+    color: aliceblue;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.main .table .button:hover {
+    transition: 0.5s;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.add-hotel-form {
+    position: fixed;
+    top: -180%;
+    left: 0;
+    z-index: 10000;
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0, 0, 0, .7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-hotel-form.active {
+    top: 0;
+}
+
+.add-hotel-form form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 80rem;
+}
+
+.add-hotel-form form .formulairehotel {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.7rem;
+    color: #333;
+    margin: .6rem 0;
+    border: .1rem solid rgba(0, 0, 0, .3);
+    text-transform: none;
+    margin-bottom: 10px;
+}
+
+.formulairehotel-submit {
+    background-color: #ffa500;
+    color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-left: 45%;
+    margin-top: 10px;
+}
+
+.formulairehotel-submit:hover {
+    background-color: #ffa6007a;
+    transition: 0.5s;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.add-hotel-form form .formulairehotel:focus {
+    border-color: var(--orange);
+}
+
+.add-hotel-form form label {
+    font-size: 2.0rem;
+}
+
+.add-hotel-form form .btn {
+    display: block;
+    width: 100%;
+}
+
+.add-hotel-form #formmmmmm-close {
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.add-hotel-form h1 {
+    color: var(--orange);
+}
+
+.add-hotel-form {
+    max-height: 100vh;
+    overflow-y: scroll;
+    padding-top: 650px;
+}
+
+
+/* Style the scrollbar track and thumb */
+
+.add-hotel-form ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.add-hotel-form::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+.add-hotel-form::-webkit-scrollbar-thumb {
+    background: #a5a5a5;
+    border-radius: 5px;
+}
+
+
+/* Show the scrollbar on hover */
+
+.add-hotel-form:hover::-webkit-scrollbar-thumb {
+    background: #dad8d8;
+}
+
+
+/*update the hotel*/
+
+.body {
+    background-color: rgba(0, 0, 0, .7);
+}
+
+.update-hotel-form {
+    position: fixed;
+    left: 0;
+    top: 30px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.update-hotel-form form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 80rem;
+}
+
+.update-hotel-form form .formulaire-updatehotel {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.7rem;
+    color: #333;
+    margin: .6rem 0;
+    border: .1rem solid rgba(0, 0, 0, .3);
+    text-transform: none;
+    margin-bottom: 10px;
+}
+
+.formulaire-updatehotel-submit {
+    background-color: #ffa500;
+    color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-left: 45%;
+    margin-top: 10px;
+}
+
+.formulaire-updatehotel-submit:hover {
+    background-color: #ffa6007a;
+    transition: 0.5s;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.update-hotel-form form .formulaire-updatehotel:focus {
+    border-color: var(--orange);
+}
+
+.update-hotel-form form label {
+    font-size: 2.0rem;
+}
+
+.update-hotel-form form .btn {
+    display: block;
+    width: 100%;
+}
+
+.update-hotel-form h1 {
+    color: var(--orange);
+}
+
+.update-hotel-form #lastPageLink {
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/*admindetailhotel*/
+
+.detailhotel .header-detail {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.detailhotel .header-detail .add {
+    background-color: rgba(37, 37, 243, 0.877);
+    padding: 10px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.detailhotel .header-detail .add:hover {
+    background-color: #ffa500;
+    transition: 0.5s;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.detailhotel {
+    margin-left: 18.1%;
+    margin-top: 2%;
+}
+
+.detailhotel .button {
+    background-color: red;
+    border-radius: 10px;
+    padding: 10px;
+    color: #fff;
+}
+
+.detailhotel .button:hover {
+    transition: 0.5s;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.detailhotel .etoile {
+    color: rgb(255, 230, 0);
+    font-size: 24px;
+}
+
+
+/*addroomto the hotel*/
+
+.add-room-form {
+    position: fixed;
+    padding-top: 180px;
+    left: 0;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    max-height: 60px;
+}
+
+.add-room-form form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 80rem;
+}
+
+.add-room-form form .formulaire-addroom {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.7rem;
+    color: #333;
+    margin: .6rem 0;
+    border: .1rem solid rgba(0, 0, 0, .3);
+    text-transform: none;
+    margin-bottom: 10px;
+}
+
+.formulaire-addroom-submit {
+    background-color: #ffa500;
+    color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-left: 45%;
+    margin-top: 10px;
+}
+
+.formulaire-addroom-submit:hover {
+    background-color: #ffa6007a;
+    transition: 0.5s;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.add-room-form form .formulaire-addroom:focus {
+    border-color: var(--orange);
+}
+
+.add-room-form form label {
+    font-size: 2.0rem;
+}
+
+.add-room-form form .btn {
+    display: block;
+    width: 100%;
+}
+
+.add-room-form h1 {
+    color: var(--orange);
+}
+
+.add-room-form #lastPageLinkk {
+    position: absolute;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/*update room*/
+
+.update-room-form {
+    position: fixed;
+    left: 0;
+    top: 50px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.update-room-form form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 80rem;
+}
+
+.update-room-form form .formulaire-updateroom {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.7rem;
+    color: #333;
+    margin: .6rem 0;
+    border: .1rem solid rgba(0, 0, 0, .3);
+    text-transform: none;
+    margin-bottom: 10px;
+}
+
+.formulaire-updateroom-submit {
+    background-color: #ffa500;
+    color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-left: 45%;
+    margin-top: 10px;
+}
+
+.formulaire-updateroom-submit:hover {
+    background-color: #ffa6007a;
+    transition: 0.5s;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.update-room-form form .formulaire-updateroom:focus {
+    border-color: var(--orange);
+}
+
+.update-room-form form label {
+    font-size: 2.0rem;
+}
+
+.update-room-form form .btn {
+    display: block;
+    width: 100%;
+}
+
+.update-room-form h1 {
+    color: var(--orange);
+}
+
+.update-room-form #lastPageLinkkk {
+    position: absolute;
+    top: -5rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/*flight list*/
+
+.main .titlepage {
+    margin-left: 50px;
+}
+
+#flight {
+    margin-left: 12.9%;
+    background-color: #0000000c;
+    border-radius: 10px;
+    padding: 40px;
+}
+
+
+/*add flight ticket*/
+
+.body .flight .add-flight-form {
+    position: fixed;
+    padding-top: 880px;
+    left: 0;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    max-height: 60px;
+}
+
+.add-flight-form form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 80rem;
+}
+
+.add-flight-form form .formulaire-addroom {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.7rem;
+    color: #333;
+    margin: .6rem 0;
+    border: .1rem solid rgba(0, 0, 0, .3);
+    text-transform: none;
+    margin-bottom: 10px;
+}
+
+.formulaire-addroom-submit {
+    background-color: #ffa500;
+    color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-left: 45%;
+    margin-top: 10px;
+}
+
+.formulaire-addroom-submit:hover {
+    background-color: #ffa6007a;
+    transition: 0.5s;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.add-flight-form form .formulaire-addroom:focus {
+    border-color: var(--orange);
+}
+
+.add-flight-form form label {
+    font-size: 2.0rem;
+}
+
+.add-flight-form form .btn {
+    display: block;
+    width: 100%;
+}
+
+.add-flight-form h1 {
+    color: var(--orange);
+}
+
+.add-flight-form #lastPageLinkkkk {
+    position: fixed;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/*update flight*/
+
+.update-flight-form {
+    position: fixed;
+    padding-top: 350px;
+    left: 0;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    max-height: 60px;
+}
+
+.update-flight-form form {
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background: #fff;
+    width: 80rem;
+}
+
+.update-flight-form form .formulaire-updatehotel {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.7rem;
+    color: #333;
+    margin: .6rem 0;
+    border: .1rem solid rgba(0, 0, 0, .3);
+    text-transform: none;
+    margin-bottom: 10px;
+}
+
+.formulaire-updatehotel-submit {
+    background-color: #ffa500;
+    color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-left: 45%;
+    margin-top: 10px;
+}
+
+.formulaire-updatehotel-submit:hover {
+    background-color: #ffa6007a;
+    transition: 0.5s;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.update-flight-form form .formulaire-updatehotel:focus {
+    border-color: var(--orange);
+}
+
+.update-flight-form form label {
+    font-size: 2.0rem;
+}
+
+.update-flight-form form .btn {
+    display: block;
+    width: 100%;
+}
+
+.update-flight-form h1 {
+    color: var(--orange);
+}
+
+.update-flight-form #lastPageLinkkkkk {
+    position: fixed;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.update-flight-form #lastPageLinkkkkkk {
+    position: fixed;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.update-room-form #lastPageLinkkkkkk {
+    position: fixed;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.update-room-form #lastPageLinkkkkkkk {
+    position: fixed;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.update-room-form #lastPageLinkkkkkkkk {
+    position: fixed;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.update-room-form #lastPageLinkkkkkkkkk {
+    position: fixed;
+    top: 2rem;
+    right: 3rem;
+    font-size: 5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/*detail cruise ticket*/
+
+.mainn .headerhotelist .add {
+    background-color: blue;
+    color: #fff;
+    font-size: 18px;
+    margin-left: 25px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.mainn .headerhotelist .add:hover {
+    background-color: #ffa500;
+    transition: 0.5s;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.mainn .tablecruise {
+    background-color: #ffa60018;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.mainn .tablecruise .td {
+    color: var(--orange);
+    font-size: 20px;
+}
+
+.mainn .tablecruise .tr {
+    color: rgb(0, 0, 0);
+    font-size: 20px;
+}
+
+.mainn {
+    margin-left: 19.7%;
+    background-color: #0000000c;
+    border-radius: 10px;
+    padding: 40px;
+}
+
+.mainn .titlepage {
+    margin-left: 25px;
+    margin-bottom: 50px;
+}
+
+
+/*Reservation page*/
+
+.main .navresrv {
+    text-decoration: none;
+    color: #fff;
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    padding: 2rem 9%;
+    margin-left: -5%;
+}
+
+.main .navresrv .nav {
+    color: #000000;
+    cursor: pointer;
+}
+
+.main .navresrv .nav:hover {
+    color: var(--orange);
+    transition: 0.5s;
+    transform: scale(1.2);
+}
+
+.cardd {
+    border: solid 0.3px gray;
+}
+
+.tableprofile {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.tableprofile td {
+    padding: 15px;
+    text-align: left;
+}
+
+.tableprofile .label {
+    font-size: 2rem;
+    color: var(--orange);
+    background-color: white;
+}
+
+.tableprofile .value {
+    font-size: 17px;
+    font-weight: bold;
+    color: black;
+    background-color: white;
+}
+
+.fa-2xl {
+    font-size: 8em;
+    height: 5rem;
+    margin-top: 5rem;
+}
+
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+    scroll-padding-top: 6rem;
+    scroll-behavior: smooth;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--orange);
+    color: #fff;
+    padding: .8rem 3rem;
+    border: .2rem solid var(--orange);
+    cursor: pointer;
+    font-size: 1.7rem;
+}
+
+.avatar-ctn {
+    background-color: orange;
+    text-align: center;
+}
+
+.avatar {
+    width: 55%;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.label {
+    font-weight: bold;
+    margin-left: 3rem;
+}
+
+.value {
+    margin-left: 5rem;
+}
+
+.button {
+    background-color: var(--orange);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 1.5rem;
+}
+
+.button:hover {
+    background-color: var(--orange);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.titlepage {
+    margin-top: 2rem;
+}
+
+.content {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
